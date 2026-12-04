@@ -7,10 +7,10 @@ import streamlit as st
 from ultralytics import YOLO
 
 # إعدادات الصفحة
-st.set_page_config(page_title="AI Privacy & SOC Screen Guard", layout="wide")
+st.set_page_config(page_title="AI Visual Privacy Guard", layout="wide")
 st.title("🛡️ AI Visual Privacy & Anti-Shoulder Surfing Guard")
 st.markdown(
-    "Real-time Physical Security & Data Loss Prevention (DLP) powered by"
+    "Real-time Visual Privacy & Data Loss Prevention (DLP) powered by"
     " **YOLOv8**"
 )
 
@@ -50,7 +50,7 @@ def log_security_event(event_type, severity, details, image_path):
 
 
 # القائمة الجانبية للتحكم
-st.sidebar.header("⚙️ Security Controls")
+st.sidebar.header("⚙️ Privacy Controls")
 run_guard = st.sidebar.toggle("Activate Camera Guard", value=False)
 cooldown_sec = st.sidebar.slider("Alert Cooldown (Seconds)", 3, 15, 5)
 phone_conf = st.sidebar.slider("Phone Detection Sensitivity", 0.25, 0.70, 0.35)
@@ -69,12 +69,12 @@ if st.sidebar.button("🗑️ Clear Logs & Evidence"):
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    st.subheader("📹 Live Security Feed")
+    st.subheader("📹 Live Camera Feed")
     frame_placeholder = st.empty()
     status_placeholder = st.empty()
 
 with col2:
-    st.subheader("🚨 Recent Security Alerts (SIEM JSON)")
+    st.subheader("🚨 Recent Privacy Alerts (JSON Log)")
     logs_placeholder = st.empty()
 
 
@@ -88,9 +88,9 @@ def display_logs():
         if logs:
             logs_placeholder.json(logs[:4])
         else:
-            logs_placeholder.info("No security incidents recorded yet.")
+            logs_placeholder.info("No privacy incidents recorded yet.")
     else:
-        logs_placeholder.info("No security incidents recorded yet.")
+        logs_placeholder.info("No privacy incidents recorded yet.")
 
 
 display_logs()
@@ -198,7 +198,7 @@ if run_guard:
 
 # قسم معرض صور الأدلة أسفل الصفحة
 st.markdown("---")
-st.subheader("📸 Captured Forensic Evidence")
+st.subheader("📸 Captured Evidence")
 evidence_files = sorted(glob.glob("Evidence/*.jpg"), reverse=True)
 if evidence_files:
     img_cols = st.columns(4)
